@@ -1,24 +1,16 @@
+// Hello!! this is a check to see if stuff actually commits to the github!
 package frc.robot;
-
+import com.revrobotics.config.*;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.config.SparkBaseConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
 
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.XboxController;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj.drive.DifferentialDrive;
-import edu.wpi.first.wpilibj.event.EventLoop;
-import edu.wpi.first.wpilibj.motorcontrol.MotorControllerGroup;
-import edu.wpi.first.wpilibj.motorcontrol.Spark;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
 
 public class Robot extends TimedRobot {
 
@@ -41,11 +33,6 @@ public class Robot extends TimedRobot {
 
   // Timer
   private final Timer m_timer = new Timer();
-
-  // Toggle variables
-  private boolean motor3Inverted = false;
-  private boolean lastBButton = false;
-
 
   @Override
   public void robotInit() {
@@ -79,11 +66,11 @@ public class Robot extends TimedRobot {
     m_rightMotor2.configure(followerConfigRight, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     
     m_robotDrive.arcadeDrive(
-    // Set l/r motion to right thumbstick    
-    //m_controller.getRightX(),
-        // Set l/r and f/b motion to left thumbstick
+
+        
+        // Set l/r and f/b motion to left and right thumbstick.
         m_controller.getLeftX(),
-        -m_controller.getLeftY()
+        m_controller.getRightX()
         );
   
         

@@ -91,6 +91,7 @@ public class Robot extends TimedRobot {
         double keeperOutput = 1;
         m_ballShooter.set(1);
         m_ballKeeper.set(keeperOutput);
+        System.out.println("I am shooting!");
   
       } else {
 
